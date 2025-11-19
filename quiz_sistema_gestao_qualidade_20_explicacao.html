@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang='pt-BR'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Quiz - Sistema de Gestão da Qualidade</title>
+<style>
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; background-color: #f0f8ff; }
+    h1 { text-align: center; color: #fff; background-color: #007BFF; padding: 20px; margin: 0; animation: fadeIn 1s ease-in; }
+    .quiz-container { max-width: 900px; margin: 30px auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); animation: fadeIn 1.2s ease-in; }
+    .question { font-weight: bold; margin-top: 20px; color: #333; animation: fadeIn 1s ease-in; }
+    .options { margin: 10px 0; }
+    .options button { display: block; width: 100%; margin: 5px 0; padding: 12px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background-color: #17a2b8; color: #fff; transition: background-color 0.3s ease, transform 0.3s ease; }
+    .options button:hover { background-color: #138496; transform: scale(1.03); }
+    .feedback { margin-top: 10px; font-weight: bold; }
+    .correct { color: #28a745; }
+    .incorrect { color: #dc3545; }
+    #score { font-size: 18px; font-weight: bold; margin-bottom: 20px; color: #007BFF; }
+    #reset-btn { margin-top: 20px; padding: 12px 20px; font-size: 16px; background-color: #ffc107; color: #333; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease, transform 0.3s ease; }
+    #reset-btn:hover { background-color: #e0a800; transform: scale(1.05); }
+    img { max-width: 100%; height: auto; border-radius: 5px; margin-bottom: 10px; animation: fadeIn 1s ease-in; }
+    #final-result { font-size: 20px; font-weight: bold; margin-top: 20px; text-align: center; color: #333; animation: fadeIn 1.5s ease-in; }
+    .progress-container { width: 100%; background-color: #e9ecef; border-radius: 20px; margin-bottom: 20px; overflow: hidden; }
+    .progress-bar { width: 0%; height: 25px; background-color: #28a745; text-align: center; color: white; font-size: 14px; line-height: 25px; transition: width 0.6s ease; }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+<body>
+<h1>Quiz: Sistema de Gestão da Qualidade</h1>
+<div class='quiz-container'>
+    <div id='score'>Pontuação: 0</div>
+    <div class='progress-container'>
+        <div id='progress-bar' class='progress-bar'>0%</div>
+    </div>
+<img src='https://via.placeholder.com/800x200?text=Controle+de+Mudanças' alt='Controle de Mudanças'><div class='question'>1. Qual é o principal objetivo do controle de mudanças em um SGQ?</div><div class='options'><button onclick="checkAnswer(this, false, 'Controle de mudanças garante que alterações sejam avaliadas antes da implementação.')">Reduzir custos de produção</button><button onclick="checkAnswer(this, true, 'Controle de mudanças garante que alterações sejam avaliadas antes da implementação.')">Garantir que todas as mudanças sejam aprovadas antes da implementação</button><button onclick="checkAnswer(this, false, 'Controle de mudanças garante que alterações sejam avaliadas antes da implementação.')">Evitar auditorias externas</button><button onclick="checkAnswer(this, false, 'Controle de mudanças garante que alterações sejam avaliadas antes da implementação.')">Aumentar a velocidade de produção</button></div><div class='feedback'></div><img src='https://via.placeholder.com/800x200?text=Não+Conformidade' alt='Não Conformidade'><div class='question'>2. O que deve ser feito quando uma não conformidade é identificada?</div><div class='options'><button onclick="checkAnswer(this, false, 'Deve-se registrar, analisar e implementar ações corretivas.')">Repetir o processo para confirmar</button><button onclick="checkAnswer(this, true, 'Deve-se registrar, analisar e implementar ações corretivas.')">Registrar, analisar e implementar ações corretivas</button><button onclick="checkAnswer(this, false, 'Deve-se registrar, analisar e implementar ações corretivas.')">Ignorar se não afetar o cliente</button><button onclick="checkAnswer(this, false, 'Deve-se registrar, analisar e implementar ações corretivas.')">Apenas informar ao gestor</button></div><div class='feedback'></div><img src='https://via.placeholder.com/800x200?text=Treinamentos' alt='Treinamentos'><div class='question'>3. Por que os treinamentos são fundamentais no SGQ?</div><div class='options'><button onclick="checkAnswer(this, false, 'Treinamentos garantem competência e conformidade com normas.')">Apenas para auditorias internas</button><button onclick="checkAnswer(this, false, 'Treinamentos garantem competência e conformidade com normas.')">Para reduzir custos</button><button onclick="checkAnswer(this, false, 'Treinamentos garantem competência e conformidade com normas.')">Para cumprir exigências legais</button><button onclick="checkAnswer(this, true, 'Treinamentos garantem competência e conformidade com normas.')">Para garantir que colaboradores entendam processos e requisitos</button></div><div class='feedback'></div><img src='https://via.placeholder.com/800x200?text=Auditorias' alt='Auditorias'><div class='question'>4. Qual é a principal função das auditorias internas?</div><div class='options'><button onclick="checkAnswer(this, false, 'Auditorias avaliam eficácia do SGQ e oportunidades de melhoria.')">Reduzir custos</button><button onclick="checkAnswer(this, true, 'Auditorias avaliam eficácia do SGQ e oportunidades de melhoria.')">Avaliar a eficácia do SGQ e identificar oportunidades de melhoria</button><button onclick="checkAnswer(this, false, 'Auditorias avaliam eficácia do SGQ e oportunidades de melhoria.')">Evitar inspeções externas</button><button onclick="checkAnswer(this, false, 'Auditorias avaliam eficácia do SGQ e oportunidades de melhoria.')">Punir colaboradores</button></div><div class='feedback'></div>
+    <button id='reset-btn' onclick='resetQuiz()'>Reiniciar Quiz</button>
+    <div id='final-result'></div>
+</div>
+<script>
+let score = 0;
+let answered = 0;
+const totalQuestions = 20;
+function checkAnswer(button, isCorrect, explanation) {
+    const feedbackDiv = button.parentElement.nextElementSibling;
+    if (!feedbackDiv.textContent) {
+        answered++;
+        if (isCorrect) {
+            feedbackDiv.textContent = "Correto! " + explanation;
+            feedbackDiv.className = "feedback correct";
+            score++;
+            document.getElementById('score').textContent = 'Pontuação: ' + score;
+        } else {
+            feedbackDiv.textContent = "Incorreto! Explicação: " + explanation;
+            feedbackDiv.className = "feedback incorrect";
+        }
+        updateProgress();
+        if (answered === totalQuestions) showFinalResult();
+    }
+}
+function updateProgress() {
+    let percent = Math.round((answered / totalQuestions) * 100);
+    const progressBar = document.getElementById('progress-bar');
+    progressBar.style.width = percent + '%';
+    progressBar.textContent = percent + '%';
+}
+function showFinalResult() {
+    let message = '';
+    if (score === 20) message = 'Excelente! A cultura da qualidade faz parte de você!';
+    else if (score >= 15) message = 'Parabéns! Você conhece bem a cultura do SGQ';
+    else if (score >= 10) message = 'Muito bom! Você entende sobre o SGQ';
+    else if (score >= 5) message = 'Bom, você pode se orientar melhor sobre o SGQ buscando informações com os responsáveis de cada processo!';
+    else message = 'Você precisa estudar mais sobre SGQ!';
+    document.getElementById('final-result').textContent = `Resultado: ${score}/20 - ${message}`;
+}
+function resetQuiz() {
+    score = 0; answered = 0;
+    document.getElementById('score').textContent = 'Pontuação: ' + score;
+    document.getElementById('final-result').textContent = '';
+    const feedbacks = document.querySelectorAll('.feedback');
+    feedbacks.forEach(f => f.textContent = '');
+    updateProgress();
+}
+updateProgress();
+</script>
+</body></html>
